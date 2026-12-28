@@ -1,6 +1,8 @@
-# V2 verification record
+# V3 verification record
 
-Tested locally on 28 December 2026 using Node.js and desktop Chrome. Every row below passed in both the source page and the standalone HTML preview.
+Tested locally on 28 December 2026 using Node.js and desktop Chrome. The calculator, selector and RFQ builder each have a separate HTML document. The shared draft was checked across navigation, browser history, reloads and a fresh browser tab. RFQ export requires new confirmation on each visit.
+
+Run `node scripts/check.cjs`, `node scripts/screen-check.cjs` and `node scripts/seo-check.cjs` to repeat the calculation, screening and static page checks.
 
 | # | Reproduction | Verified result |
 |---|---|---|
@@ -17,10 +19,10 @@ Tested locally on 28 December 2026 using Node.js and desktop Chrome. Every row b
 ## Additional checks
 
 - Node.js verified 210 calculations, rejected 29 invalid inputs and checked local photos and URL origins for ten series. A separate suite verified 173 screening cases.
-- Browser automation passed 169 assertions per build at widths of 320, 375, 768, 1024, 1366 and 1920 pixels. Narrow layouts used emulated desktop viewports. The clipboard call was intercepted for content verification.
+- Browser automation passed 322 assertions at widths of 320, 375, 768, 1024, 1366 and 1920 pixels. Narrow layouts used emulated desktop viewports. The clipboard call was intercepted for content verification.
 - Reports retained the independent manual loads of 23.456 and 4.555 kW and their 28.011 kW total. The calculated dual example retained 17.3078418625 and 7 kW and their 24.3078418625 kW total.
-- Four exported PDF examples had matching extracted text between builds. Each of two 101-row CSV examples matched across builds and passed a second heat-balance check. The cold case correctly left the comparison water result empty.
-- No browser errors or automatic external network requests occurred in the tested paths.
+- Four exported PDFs were checked for correct loads and units. The two 101-row CSV examples passed a second heat-balance check. The cold case correctly left the comparison water result empty.
+- The three titles, headings, descriptions, canonical URLs, structured data and sitemap entries were checked. Static examples, FAQs and navigation remain available with JavaScript disabled.
 
 ## Scope
 

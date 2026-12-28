@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coolant Heater Calculator for Power, Flow and ΔT | EVLINK</title>
+  <meta name="description" content="Calculate coolant heating power, flow rate or temperature rise for water, 50% ethylene glycol or a custom fluid. Download a PDF or a CSV curve.">
+  <link rel="canonical" href="https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EVLINK Engineering Tools">
+  <meta property="og:title" content="Coolant Heater Calculator for Power, Flow and ΔT | EVLINK">
+  <meta property="og:description" content="Calculate coolant heating power, flow rate or temperature rise for water, 50% ethylene glycol or a custom fluid. Download a PDF or a CSV curve.">
+  <meta property="og:url" content="https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/">
+  <meta property="og:image" content="https://xiling4869-source.github.io/evptc-engineering-tools/assets/heater.webp">
+  <meta property="og:image:alt" content="EVLINK Q Series high-voltage coolant heater">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/#app","name":"Coolant heater calculator","description":"Calculate coolant heating power, flow rate or temperature rise for water, 50% ethylene glycol or a custom fluid. Download a PDF or a CSV curve.","url":"https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript and session storage for linked tools","publisher":{"@type":"Organization","name":"EVLINK Electronics Co., Ltd.","url":"https://www.evptc.com/"}}</script>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../assets/font/font.css">
+  <link rel="stylesheet" href="../src/style.css?v=3">
+  <link rel="stylesheet" href="../src/guides.css">
+  <script defer src="../src/icons.js"></script>
+  <script defer src="../src/thermal.js"></script>
+  <script defer src="../src/catalog.js"></script>
+  <script defer src="../src/report.js"></script>
+  <script defer src="../src/curve.js"></script>
+  <script defer src="../src/app.js?v=3"></script>
+</head>
+<body data-tool="calculator">
+<a class="skip-link" href="#main">Skip to tool</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a href="../coolant-heater-calculator/" class="brand"><img src="../assets/logo.png" width="198" height="60" alt="EVLINK"><span>Engineering Tools</span></a>
+    <nav aria-label="Engineering tools">
+      <a href="../coolant-heater-calculator/" data-page="calculator" aria-current="page"><i data-icon="Calculator"></i>Calculator</a>
+      <a href="../ptc-heater-selector/" data-page="selector"><i data-icon="Boxes"></i><span><span class="long">Heater </span>Selector</span></a>
+      <a href="../rfq-builder/" data-page="rfq"><i data-icon="FileText"></i>RFQ Builder</a>
+    </nav>
+    <a class="company" href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">evptc.com <i data-icon="ArrowUpRight"></i></a>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="storage-error" id="session-warning" hidden role="alert"></p>
+  <noscript>Enable JavaScript to use the engineering tools.</noscript>
+  <section id="calculator" class="page">
+    <div class="page-head">
+      <div><h1>Coolant heater calculator</h1><p>Calculate heating power, flow rate or temperature rise for your coolant loop.</p></div>
+      <div class="actions">
+        <div class="seg unit-toggle" aria-label="Units" role="group">
+          <button data-unit="metric" aria-pressed="true">Metric</button>
+          <button data-unit="us" aria-pressed="false">US</button>
+        </div>
+        <button class="btn" id="calc-pdf" disabled><i data-icon="Download"></i>Export PDF</button>
+      </div>
+    </div>
+    <div id="mobile-bar"><strong id="mobile-result"></strong><button id="mobile-next" disabled class="btn primary">Select heater<i data-icon="ArrowRight"></i></button></div>
+    <div class="calc-grid">
+      <section class="panel settings">
+        <div class="row between"><h2><i data-icon="SlidersHorizontal"></i>Input parameters</h2>
+          <button class="light reset" id="reset"><i data-icon="RotateCcw"></i>Reset</button>
+        </div>
+        <div class="field">
+          <span class="label">Calculate</span>
+          <div class="seg solve" aria-label="Calculate" role="group">
+            <button data-mode="power" aria-pressed="true">Power</button>
+            <button data-mode="flow" aria-pressed="false">Flow rate</button>
+            <button data-mode="rise" aria-pressed="false">Temp. rise</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fluid">Coolant type</label>
+          <div class="select fluid"><i data-icon="Droplets"></i><select id="fluid" autocomplete="off">
+            <option value="eg50">50% ethylene glycol</option>
+            <option value="water">Water</option>
+            <option value="custom">Custom coolant</option>
+          </select></div>
+          <small id="reference"></small>
+          <div class="pair" id="fluid-data" hidden>
+            <div><label for="cp">Specific heat</label><div class="number"><input id="cp" type="number" step="any" min="0" inputmode="decimal" placeholder="Required"><span>kJ/kg·K</span></div></div>
+            <div><label for="rho">Density</label><div class="number"><input id="rho" type="number" step="any" min="0" inputmode="decimal" placeholder="Required"><span>kg/L</span></div></div>
+            <div><label for="minTemp">Minimum temp.</label><div class="number"><input id="minTemp" type="number" step="any" placeholder="Min"><span>°C</span></div></div>
+            <div><label for="maxTemp">Maximum temp.</label><div class="number"><input id="maxTemp" type="number" step="any" placeholder="Max"><span>°C</span></div></div>
+          </div>
+        </div>
+        <div class="field thermal-temps">
+          <div><label for="inlet">Coolant inlet</label><div class="number"><input type="number" step="any" id="inlet" aria-describedby="inlet-unit"><span id="inlet-unit">°C</span></div></div>
+          <div class="outlet"><span class="label">Outlet</span><strong id="outlet">—</strong></div>
+          <div class="outlet"><span class="label">Mean</span><strong id="mean">—</strong></div>
+        </div>
+        <div id="measures"></div>
+        <div id="calc-error" class="error" role="alert" hidden></div>
+        <details id="method">
+          <summary><i data-icon="BookOpen"></i>Calculation method<i data-icon="ChevronDown"></i></summary>
+          <div class="description"><strong>P = ρ × c<sub>p</sub> × Q × ΔT / 60</strong>
+            <p>For a single pass at steady flow, multiply density (kg/L), specific heat (kJ/kg·K), flow (L/min) and temperature rise (K). Divide by 60 to get heat delivered to the fluid in kW.</p>
+            <p id="properties"></p>
+            <p>For 50% ethylene glycol by volume, density and specific heat are interpolated separately at the average of inlet and outlet temperatures. The temperature-rise calculation solves for both the outlet and the fluid properties together.</p>
+            <p>Both port temperatures must lie within the property model. Check freezing, boiling, pressure, and the heater’s own operating limits separately. Custom properties are treated as constant over your stated range. Custom data use metric units. US flow uses US gallons.</p>
+            <p>Allow for system losses and confirm actual heater output at your inlet temperature, flow and voltage. This estimate excludes warm-up time and pressure drop.</p>
+            <a href="https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html" target="_blank" rel="noopener noreferrer">EVLINK sizing guide ↗</a> &nbsp;
+            <a href="https://pwai.co.th/wp-content/uploads/2019/04/DowthermSR-1-Tech-Data-Sheet.pdf#page=2" target="_blank" rel="noopener noreferrer">Dow fluid data ↗</a>
+          </div>
+        </details>
+      </section>
+      <div class="result">
+        <div class="technical" aria-hidden="true"></div>
+        <img class="heater" src="../assets/heater.webp" width="1050" height="779" fetchpriority="high" alt="Illustrative EVLINK Q Series coolant heater">
+        <div class="result-copy">
+          <div class="result-label"><i data-icon="Zap"></i><span id="result-label">Required heating power</span></div>
+          <output aria-live="polite"><b id="result-value">—</b><span id="result-unit">kW</span></output>
+          <p id="model-caption"></p>
+          <button id="to-selector" disabled class="btn primary ts-button">Find matching heaters<i data-icon="ArrowRight"></i></button>
+        </div>
+      </div>
+      <section class="panel graph">
+        <div class="row between"><h2><i data-icon="ChartSpline"></i><span id="chart-title">Power vs. flow rate</span></h2>
+          <button class="light" id="csv" disabled aria-label="Download curve data as CSV"><i data-icon="Download"></i>CSV</button>
+        </div>
+        <div id="chart-key" class="row"></div>
+        <div id="plot" role="img"></div>
+      </section>
+    </div>
+    <div class="below"><i data-icon="Info"></i><span id="caution">Power refers to heat delivered to the coolant. Verify electrical input and operating limits with EVLINK.</span></div>
+  </section>
+  <div class="tool-guide">
+  <section aria-labelledby="calc-example">
+    <h2 id="calc-example">Heating coolant from 35 °C to 45 °C</h2>
+    <p>Suppose 30 L/min passes through the heater. Select <strong>Power</strong>, enter 35 °C for the inlet and 10 °C for the temperature rise. The mean coolant temperature is 40 °C.</p>
+    <table>
+      <caption>Heat required at 30 L/min and a 10 °C rise</caption>
+      <thead>
+        <tr><th scope="col">Coolant</th><th scope="col">Heat to coolant</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">50% ethylene glycol by volume</th><td>17.90 kW</td></tr>
+        <tr><th scope="row">Water</th><td>21.00 kW</td></tr>
+      </tbody>
+    </table>
+    <p>Now select <strong>Flow rate</strong> and set heating power to 20 kW. To keep the same 10 °C rise, the glycol mix needs 33.53 L/min. Water needs 28.57 L/min.</p>
+    <p>Choose <strong>Find matching heaters</strong> to carry your heat demand into the <a href="../ptc-heater-selector/">PTC heater selector</a>.</p>
+  </section>
+  <section aria-labelledby="calc-questions">
+    <h2 id="calc-questions">Coolant calculation FAQ</h2>
+    <h3>Which flow rate should I enter?</h3>
+    <p>Use the flow through the heater at the operating point. If a bypass is open, some pump flow goes around the heater. A measurement upstream of the split can overstate the heater flow.</p>
+    <h3>Why does the water curve disappear?</h3>
+    <p>The water estimate covers 1 to 99 °C at both ports. At a subzero inlet, the chart omits water. At a hot inlet, only part of the curve may fall within range. The CSV marks those missing points as out of range.</p>
+    <h3>Can I use the result to size the electrical supply?</h3>
+    <p>The result gives the heat the fluid gains. Ask for electrical input at your voltage, inlet temperature and flow, plus the cold-start current trace. The <a href="https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html" target="_blank" rel="noopener noreferrer">EVLINK sizing guide</a> explains how to check those figures.</p>
+  </section>
+</div>
+</main>
+<footer class="wrap"><span>© EVLINK Electronics Co., Ltd.</span><div class="row"><a href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">EVLINK website</a><a href="https://www.evptc.com/faqs.html" target="_blank" rel="noopener noreferrer">FAQ</a><a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">Contact EVLINK <i data-icon="ArrowUpRight"></i></a></div></footer>
+<div id="toast" role="status"></div>
+<dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="actions"><button id="cancel" class="btn">Cancel</button><button id="confirm" class="btn primary">Confirm</button></div></dialog>
+</body>
+</html>

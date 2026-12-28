@@ -1,49 +1,63 @@
+# EVLINK Engineering Tools V3
 
-# EVLINK Engineering Tools V2
+[EVLINK official website](https://www.evptc.com/) · [High-voltage coolant heaters](https://www.evptc.com/supplier-4098406-high-voltage-coolant-heater) · [Calculation guide](https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html) · [Request a quote](https://www.evptc.com/contactnow.html)
 
-Open `index.html` in a current browser, or use the standalone HTML file. The calculator, heater selector and quotation builder run locally in English. Fonts, icons, product photos and PDF generation are included. No installation, login or server is required.
+Estimate the heat a vehicle coolant loop needs, compare EVLINK PTC heater families, and prepare an English request for quotation (RFQ). Three pages share the same operating conditions in one browser tab.
 
-## Try the three tools
+## Try the three tools online
 
-1. Start with the example in **Calculator**. With a 35 °C inlet, 30 L/min, a 10 K rise and the SR-1 preset, the outlet is 45 °C. The calculated heat to coolant is 17.89581255 kW, displayed as 17.90 kW. Switch the unknown to flow or temperature rise to run the inverse calculation.
-2. Click **Find matching heaters**. With one circuit, 800 V DC and CAN control, the example lists A, B and Q. Supply the full voltage range and available space for additional checks. Select one or more candidates or leave the recommendation to EVLINK.
-3. Click **Build RFQ**, review the requirements and confirm them before copying the message or downloading the PDF. A nonstandard case can be submitted for engineering review without recommending a series. No data or messages are sent automatically.
+Start with the calculator and follow the buttons in the same tab to carry the example load through to a quote request.
 
-Editing target power disconnects the single-circuit calculation. **Use calculator** restores it. Changing a requirement drops incompatible choices and invalidates the previous draft. In dual-circuit mode, enter each load separately or calculate each from its own coolant, inlet, flow and temperature rise. These two loads are independent of the single-circuit calculator.
+| Live tool | Example workflow |
+| --- | --- |
+| [Coolant heater calculator](https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/) | Use the 50% ethylene glycol preset at 35 °C inlet, 30 L/min and a 10 K rise. The outlet is 45 °C and the required heat is **17.90 kW**. Choose **Find matching heaters**. |
+| [PTC heater selector](https://xiling4869-source.github.io/evptc-engineering-tools/ptc-heater-selector/) | At 800 V DC with CAN and one circuit, the example returns A, B and Q. Enter a 600–1000 V operating range and 370 × 192 × 128 mm of space. Only **B** fits that orientation. Select B and choose **Build RFQ**. |
+| [RFQ builder](https://xiling4869-source.github.io/evptc-engineering-tools/rfq-builder/) | Review the load, voltage window, installation space and selected series. Add optional project details. Confirm the requirements, then copy the message or download the PDF. |
 
-Values are held in the current tab. Reloading resets the application. Browser autofill may retain contact details independently. External links open EVLINK or reference pages only when clicked.
+Editing the target power in the selector detaches the single-circuit operating point. **Use calculator** restores it. Changes to requirements remove incompatible choices and invalidate prior confirmation. You can request engineering review even when no standard series matches.
 
-## Heat balance and units
+### Drafts and privacy
 
-The estimate is based on `P = ρ × cp × q × ΔT / 60`. The units are kW, kg/L, kJ/(kg·K), L/min and K. Flow is evaluated at the mean fluid temperature. It estimates steady heat transfer to coolant. Electrical demand, startup time, system losses, freezing, boiling and pressure drop require separate checks.
+Keep the three pages in **one tab**. The browser uses `sessionStorage` to retain the draft across page changes and reloads, including any optional project and contact details. Clear those details or close the tab when finished. Reopening the RFQ requires confirmation before export. Browser autofill, copied text and downloaded files are separate from the draft.
 
-- **50% ethylene glycol by volume** uses the [DOWTHERM SR-1 table on page 2](https://pwai.co.th/wp-content/uploads/2019/04/DowthermSR-1-Tech-Data-Sheet.pdf#page=2). The seven reference temperatures are −30, −20, 10, 40, 65, 90 and 120 °C. Specific heat and density are interpolated separately at the arithmetic mean of the port temperatures. The inverse calculation for temperature rise uses bisection. Both ports must be within the table.
-- **Water** uses the [EVLINK engineering guide](https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html) approximation of 4.2 kJ/(kg·K) and 1 kg/L. The tool restricts this atmospheric estimate to 1–99 °C.
-- **Custom coolant** requires the user to enter constant specific heat, density and their valid temperature interval in metric units. Establish those values for the actual fluid and pressure before use.
-- **US display** uses 3.785411784 L per US gallon. Absolute temperatures convert as °F = °C × 1.8 + 32. A temperature difference converts by the factor 1.8 alone. Power remains in kW. Dual-circuit inputs and custom fluid properties always use the metric units shown.
+The tools calculate locally and send no inquiry automatically. Review [what EVLINK needs for a quotation](https://www.evptc.com/faqs.html), then paste the message or attach your PDF on the [EVLINK inquiry form](https://www.evptc.com/contactnow.html).
 
-The plot shows heat-balance estimates. For a CSV, filter the **Operating point** column to **Yes**. Its plotted quantities are in the displayed units, and the full physical values are in metric units. Invalid comparison points are marked **Out of range** and have no numeric result. The operating point is included even when it falls between grid samples. Calculation reports retain additional digits for reproducibility. Extra digits do not imply measurement accuracy.
+## Engineering assumptions
 
-## Selecting a series
+The steady-state, single-pass balance is `P = ρ × cp × q × ΔT / 60`. With density in kg/L, specific heat in kJ/(kg·K), flow in L/min and temperature rise in K, the result is **heat delivered to coolant in kW**. Electrical input, cold-start demand, warm-up time, losses and pressure drop need separate checks.
 
-- The [EVLINK guide](https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html) gives single-circuit nominal ranges for A, B, E, H, K, N, Q, W and Z. The selector checks unrounded demand within each published range and the specified control interface. A 600 V DC version covers 450–750 V DC. An 800 V DC version covers 600–1000 V DC. Custom voltages go to engineering review.
-- The [D Series reference configuration](https://www.evptc.com/sale-56333334-d-series-dual-circuit-ptc-coolant-heater-for-battery-and-cabin-heating.html) has separate 24 kW battery and 8 kW cabin limits, CAN control and 600 V DC nominal voltage. One chamber cannot borrow capacity from the other.
-- Operating voltage limits are optional as a pair. If omitted, only nominal voltage is checked. Available space is optional as a set of three dimensions. The check uses the stated length, width and height in mm without rotating the housing. N requires a drawing if space is constrained. Confirm the W housing dimensions on the project drawing because published unit labels vary. Allow space for wiring, hoses and installation hardware.
-- The catalog links in `src/catalog.js` show representative variants. The calculator photo illustrates a Q Series heater. Candidate families still require confirmation of the exact part, control version, allowable coolant temperatures, flow, electrical limits and available heat output over the operating range. Fluid property limits alone establish no heater ratings.
-- Review the [quotation requirements](https://www.evptc.com/faqs.html) before using the [inquiry form](https://www.evptc.com/contactnow.html). The exported request is a draft.
+- **50% ethylene glycol by volume** uses the [DOWTHERM SR-1 property table, page 2](https://pwai.co.th/wp-content/uploads/2019/04/DowthermSR-1-Tech-Data-Sheet.pdf#page=2). The calculator interpolates density and specific heat separately at the mean port temperature. Both ports must stay within −30 to 120 °C. Solving for temperature rise uses bisection.
+- **Water** uses 4.2 kJ/(kg·K) and 1 kg/L over 1–99 °C for an approximate atmospheric calculation. **Custom coolant** uses the constant properties and temperature interval you supply.
+- **US display** uses 3.785411784 L per US gallon. Temperature differences scale by 1.8. Absolute temperatures also require the 32 °F offset. Custom properties and dual-circuit inputs use metric units.
 
-## Offline checks and build
+The plot shows a heat balance. To find the exact input point in the CSV, filter **Operating point** to **Yes**. Blank comparison results marked **Out of range** fall outside the fluid model.
 
-Run these commands from this folder with Node.js. They use built-in modules only.
+## What the selector checks
+
+Single-circuit screening compares the unrounded load and control requirement against nine published series. The standard voltage windows are 450–750 V for 600 V DC and 600–1000 V for 800 V DC. Enter both operating limits to check the full window. Custom voltages require review.
+
+The [D Series reference configuration](https://www.evptc.com/sale-56333334-d-series-dual-circuit-ptc-coolant-heater-for-battery-and-cabin-heating.html) uses 600 V DC and CAN. Enter or calculate each circuit independently. The battery chamber has a 24 kW limit and the cabin chamber has an 8 kW limit. Spare capacity cannot transfer between chambers.
+
+Space checks use length, width and height in the stated orientation. N Series needs a drawing when space is constrained. Check W Series dimensions on the drawing because published unit labels vary. Allow room for hoses, connectors and mounting hardware.
+
+**Confirm the exact part with EVLINK.** Product links show representative variants. Verify allowable coolant temperatures, flow, heat output, pressure drop and electrical limits at the intended operating point. Fluid property tables alone cannot establish a heater's operating limits.
+
+## Build and preview locally
+
+Run from the project root with Node.js. The scripts use built-in modules only.
 
 ```sh
+node scripts/build.cjs
 node scripts/check.cjs
 node scripts/screen-check.cjs
-node scripts/standalone.cjs ../EVLINK-Engineering-Tools-v2.html
+node scripts/seo-check.cjs
+node scripts/preview.cjs
 ```
 
-The first two scripts cover reference calculations, inverse solutions, invalid inputs, local images, product URL origins, voltage windows, control types, dimensions, and single- and dual-circuit boundaries. The last command builds a portable HTML file. The PDF writer supports English and common engineering symbols. Other characters depend on system fonts. Complex shaping and right-to-left layout are unsupported.
+Open the local URL printed by the preview server. The checks cover thermal calculations, screening boundaries, local assets and generated page metadata.
 
-## Assets
+Edit page sources in `templates/`, shared logic and styles in `src/`, and images and fonts in `assets/`. Rebuild after template changes. The **project root is the deployment root**. The build reads `SITE_URL`, which defaults to `https://xiling4869-source.github.io/evptc-engineering-tools/`. For a different host, set the full public base URL including any project path and trailing slash before building. The [XML sitemap](https://xiling4869-source.github.io/evptc-engineering-tools/sitemap.xml) lists the three permanent addresses. Older links ending in `#calculator`, `#selector` and `#rfq` redirect to the corresponding tool.
 
-EVLINK product photographs and the logo remain the property of their respective owners. Public Sans is bundled with its [OFL license](assets/font/OFL.txt). The [Lucide license](assets/lucide-license.txt) covers the included icons. No open-source license has been assigned to the EVLINK application or imagery.
+## Assets and licensing
+
+EVLINK product photographs and the logo remain the property of their respective owners. [Public Sans](assets/font/OFL.txt) and [Lucide icons](assets/lucide-license.txt) include their licenses. No open-source license has been assigned to the application or product imagery.

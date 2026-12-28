@@ -403,3 +403,13 @@ dialog .actions{justify-content:flex-end}
  .result-copy{max-width:60%}
  .loop .pair{grid-template-columns:1fr 1fr}
 }
+.skip-link{position:absolute;left:12px;top:8px;z-index:99;background:white;padding:10px 14px;transform:translateY(-160%);border-radius:5px}
+.skip-link:focus{transform:none}
+.storage-error{padding:10px 14px;margin-top:20px;background:#fff2d9;color:#783d00}
+footer .row{row-gap:10px}
+@media(max-width:530px){footer{flex-direction:column;align-items:flex-start}footer .row{column-gap:16px}}
+@media(max-width:790px){
+  .needs-selection .draft{order:-1}
+  .needs-selection .draft .actions,.needs-selection .draft > p.muted{display:none}
+  .needs-selection .start-request{margin:14px 0 0}
+}

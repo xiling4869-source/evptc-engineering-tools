@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PTC Coolant Heater Selector for 600 V and 800 V | EVLINK</title>
+  <meta name="description" content="Compare EVLINK PTC coolant heater series by heat demand, DC voltage range, controls and space. Check battery and cabin loads separately for dual circuits.">
+  <link rel="canonical" href="https://xiling4869-source.github.io/evptc-engineering-tools/ptc-heater-selector/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EVLINK Engineering Tools">
+  <meta property="og:title" content="PTC Coolant Heater Selector for 600 V and 800 V | EVLINK">
+  <meta property="og:description" content="Compare EVLINK PTC coolant heater series by heat demand, DC voltage range, controls and space. Check battery and cabin loads separately for dual circuits.">
+  <meta property="og:url" content="https://xiling4869-source.github.io/evptc-engineering-tools/ptc-heater-selector/">
+  <meta property="og:image" content="https://xiling4869-source.github.io/evptc-engineering-tools/assets/heater.webp">
+  <meta property="og:image:alt" content="EVLINK Q Series high-voltage coolant heater">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://xiling4869-source.github.io/evptc-engineering-tools/ptc-heater-selector/#app","name":"PTC coolant heater selector","description":"Compare EVLINK PTC coolant heater series by heat demand, DC voltage range, controls and space. Check battery and cabin loads separately for dual circuits.","url":"https://xiling4869-source.github.io/evptc-engineering-tools/ptc-heater-selector/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript and session storage for linked tools","publisher":{"@type":"Organization","name":"EVLINK Electronics Co., Ltd.","url":"https://www.evptc.com/"}}</script>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../assets/font/font.css">
+  <link rel="stylesheet" href="../src/style.css?v=3">
+  <link rel="stylesheet" href="../src/guides.css">
+  <script defer src="../src/icons.js"></script>
+  <script defer src="../src/thermal.js"></script>
+  <script defer src="../src/catalog.js"></script>
+  <script defer src="../src/report.js"></script>
+
+  <script defer src="../src/app.js?v=3"></script>
+</head>
+<body data-tool="selector">
+<a class="skip-link" href="#main">Skip to tool</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a href="../coolant-heater-calculator/" class="brand"><img src="../assets/logo.png" width="198" height="60" alt="EVLINK"><span>Engineering Tools</span></a>
+    <nav aria-label="Engineering tools">
+      <a href="../coolant-heater-calculator/" data-page="calculator"><i data-icon="Calculator"></i>Calculator</a>
+      <a href="../ptc-heater-selector/" data-page="selector" aria-current="page"><i data-icon="Boxes"></i><span><span class="long">Heater </span>Selector</span></a>
+      <a href="../rfq-builder/" data-page="rfq"><i data-icon="FileText"></i>RFQ Builder</a>
+    </nav>
+    <a class="company" href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">evptc.com <i data-icon="ArrowUpRight"></i></a>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="storage-error" id="session-warning" hidden role="alert"></p>
+  <noscript>Enable JavaScript to use the engineering tools.</noscript>
+  <section id="selector" class="page">
+    <div class="page-head">
+      <div><h1>PTC coolant heater selector</h1><p>Check heat demand, DC voltage range and installation space before requesting a quote.</p></div>
+      <a class="btn" href="../coolant-heater-calculator/"><i data-icon="ArrowLeft"></i>Calculator</a>
+    </div>
+    <div class="split">
+      <section class="panel filters">
+        <h2><i data-icon="SlidersHorizontal"></i>Requirements</h2>
+        <div class="field"><label for="circuit">Coolant circuit</label><div class="select"><select id="circuit"><option value="single">Single circuit</option><option value="dual">Dual circuit · battery &amp; cabin</option></select></div></div>
+        <div id="dual-fields" hidden></div>
+        <div class="field" id="single-power">
+          <label for="target">Target heating power</label>
+          <div class="number"><input type="number" step="any" min="0" id="target" inputmode="decimal"><span>kW</span></div>
+          <div class="origin" id="origin"></div>
+        </div>
+        <div class="field">
+          <label for="voltage">Nominal DC voltage</label>
+          <div class="select"><select id="voltage"><option value="600">600 V DC</option><option value="800" selected>800 V DC</option><option value="400">400 V DC · custom</option><option value="other">Other voltage</option></select></div>
+          <div class="number" id="other-voltage" hidden><input type="number" aria-label="Custom voltage in V DC" id="custom-v" min="0" step="any"><span>V DC</span></div>
+        </div>
+        <div class="field">
+          <span class="label">Operating range <span class="optional">Optional · V DC</span></span>
+          <div class="pair"><div class="number"><input type="number" min="0" step="any" id="min-v" aria-label="Minimum DC voltage" placeholder="Minimum"><span>V</span></div><div class="number"><input type="number" min="0" step="any" id="max-v" aria-label="Maximum DC voltage" placeholder="Maximum"><span>V</span></div></div>
+          <small id="voltage-hint"></small>
+        </div>
+        <div class="field">
+          <label for="control">Control requirement</label>
+          <div class="select"><select id="control"><option value="any">Any control type</option><option value="can" selected>CAN</option><option value="thermostat">Thermostat protection · no CAN</option></select></div>
+        </div>
+        <div class="field">
+          <span class="label">Available space <span class="optional">Optional · mm</span></span>
+          <div class="lengths">
+            <input type="number" min="0" step="any" id="length" placeholder="Length" aria-label="Length in millimeters">
+            <input type="number" min="0" step="any" id="width" placeholder="Width" aria-label="Width in millimeters">
+            <input type="number" min="0" step="any" id="height" placeholder="Height" aria-label="Height in millimeters">
+          </div>
+        </div>
+        <p class="error" id="filter-error" role="alert" hidden></p>
+        <p class="muted filter-info">Ranges are for initial screening. Confirm the heater’s allowable inlet and outlet temperatures, power map, port layout and pressure drop.</p>
+      </section>
+      <div class="list-col">
+        <div class="row between heading-list"><h2 id="count" aria-live="polite">Matching heater series</h2>
+          <button id="to-rfq" disabled class="btn primary">Build RFQ<i data-icon="ArrowRight"></i></button>
+        </div>
+        <div id="checks" aria-live="polite"></div>
+        <div id="matches"></div>
+        <div id="excluded"></div>
+        <p class="below" id="pick-help"></p>
+      </div>
+    </div>
+  </section>
+  <div class="tool-guide">
+  <section aria-labelledby="selector-example">
+    <h2 id="selector-example">Will a 20 kW heater fit a 250 mm opening?</h2>
+    <p>For this example, choose a single circuit, 20&nbsp;kW, 800&nbsp;V&nbsp;DC and CAN control. Two series meet those requirements. Enter 400 × 250 × 150&nbsp;mm as the available length, width and height.</p>
+    <table>
+      <caption>Housing width compared with the available 250 mm</caption>
+      <thead>
+        <tr><th scope="col">Series</th><th scope="col">Width</th><th scope="col">Width check</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.evptc.com/sale-39179603-b-series-straight-pipe-ptc-coolant-heater-for-battery-swap-trucks.html" target="_blank" rel="noopener noreferrer">B Series</a></th><td>192 mm</td><td>58 mm left</td></tr>
+        <tr><th scope="row"><a href="https://www.evptc.com/sale-40755486-q-series-auxiliary-ptc-coolant-heater-for-truck-cabs-amphenol-socket-version.html" target="_blank" rel="noopener noreferrer">Q Series</a></th><td>314 mm</td><td>64 mm too wide</td></tr>
+      </tbody>
+    </table>
+    <p>The B Series housing fits in the stated orientation. Check the assembly drawing for connector access, mounting hardware and hose bends before fixing the bracket position.</p>
+  </section>
+  <section aria-labelledby="selector-questions">
+    <h2 id="selector-questions">Heater selection FAQ</h2>
+    <h3>What if I only know the coolant flow and temperatures?</h3>
+    <p>Use the <a href="../coolant-heater-calculator/">coolant heater calculator</a> to estimate heat demand. Enter the inlet temperature and the rise across the heater, then choose <strong>Find matching heaters</strong>.</p>
+    <h3>Why enter both voltage limits?</h3>
+    <p>An 800 V DC rating covers 600 to 1,000 V DC in this check. A vehicle that drops to 580 V needs engineering review. Ask EVLINK to confirm available heat output at the lowest operating voltage.</p>
+    <h3>Can I split 32 kW between the battery and cabin as needed?</h3>
+    <p>The <a href="https://www.evptc.com/sale-56333334-d-series-dual-circuit-ptc-coolant-heater-for-battery-and-cabin-heating.html" target="_blank" rel="noopener noreferrer">600 V D Series</a> has separate 24&nbsp;kW battery and 8&nbsp;kW cabin chambers. A 25&nbsp;kW battery load exceeds its limit even if the cabin needs only 7&nbsp;kW. Choose <strong>Build RFQ</strong> to carry both loads into the <a href="../rfq-builder/">RFQ builder</a> for review.</p>
+  </section>
+</div>
+</main>
+<footer class="wrap"><span>© EVLINK Electronics Co., Ltd.</span><div class="row"><a href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">EVLINK website</a><a href="https://www.evptc.com/faqs.html" target="_blank" rel="noopener noreferrer">FAQ</a><a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">Contact EVLINK <i data-icon="ArrowUpRight"></i></a></div></footer>
+<div id="toast" role="status"></div>
+<dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="actions"><button id="cancel" class="btn">Cancel</button><button id="confirm" class="btn primary">Confirm</button></div></dialog>
+</body>
+</html>

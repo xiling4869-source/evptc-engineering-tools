@@ -3,203 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Calculate coolant heat load, compare EVLINK high-voltage PTC heater families and prepare a request for quotation.">
-  <title>Coolant heater calculator | EVLINK Engineering Tools</title>
+  <title>EVLINK Engineering Tools</title>
+  <link rel="canonical" href="https://xiling4869-source.github.io/evptc-engineering-tools/coolant-heater-calculator/">
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="assets/font/font.css">
-  <link rel="stylesheet" href="src/style.css">
-  <script defer src="src/icons.js"></script>
-  <script defer src="src/thermal.js"></script>
-  <script defer src="src/catalog.js"></script>
-  <script defer src="src/report.js"></script>
-  <script defer src="src/curve.js"></script>
-  <script defer src="src/app.js"></script>
+  <script>
+    const routes = {"calculator":"./coolant-heater-calculator/","selector":"./ptc-heater-selector/","rfq":"./rfq-builder/"};
+    const page = location.hash.slice(1);
+    location.replace(Object.prototype.hasOwnProperty.call(routes,page) ? routes[page] : routes.calculator);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=./coolant-heater-calculator/"></noscript>
 </head>
 <body>
-<header class="mast">
-  <div class="wrap mast-in">
-    <a href="#calculator" class="brand"><img src="assets/logo.png" alt="EVLINK"><span>Engineering Tools</span></a>
-    <nav aria-label="Engineering tools">
-      <a href="#calculator" aria-current="page"><i data-icon="Calculator"></i>Calculator</a>
-      <a href="#selector"><i data-icon="Boxes"></i><span><span class="long">Heater </span>Selector</span></a>
-      <a href="#rfq"><i data-icon="FileText"></i>RFQ Builder</a>
-    </nav>
-    <a class="company" href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">evptc.com <i data-icon="ArrowUpRight"></i></a>
-  </div>
-</header>
-<main class="wrap">
-  <noscript>Enable JavaScript to use the engineering tools.</noscript>
-  <section id="calculator" class="page">
-    <div class="page-head">
-      <div><h1>Coolant heater calculator</h1><p>Estimate steady-state heat transfer at your coolant inlet temperature.</p></div>
-      <div class="actions">
-        <div class="seg unit-toggle" aria-label="Units" role="group">
-          <button data-unit="metric" aria-pressed="true">Metric</button>
-          <button data-unit="us" aria-pressed="false">US</button>
-        </div>
-        <button class="btn" id="calc-pdf"><i data-icon="Download"></i>Export PDF</button>
-      </div>
-    </div>
-    <div id="mobile-bar"><strong id="mobile-result"></strong><button id="mobile-next" class="btn primary">Select heater<i data-icon="ArrowRight"></i></button></div>
-    <div class="calc-grid">
-      <section class="panel settings">
-        <div class="row between"><h2><i data-icon="SlidersHorizontal"></i>Input parameters</h2>
-          <button class="light reset" id="reset"><i data-icon="RotateCcw"></i>Reset</button>
-        </div>
-        <div class="field">
-          <span class="label">Calculate</span>
-          <div class="seg solve" aria-label="Calculate" role="group">
-            <button data-mode="power" aria-pressed="true">Power</button>
-            <button data-mode="flow" aria-pressed="false">Flow rate</button>
-            <button data-mode="rise" aria-pressed="false">Temp. rise</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="fluid">Coolant type</label>
-          <div class="select fluid"><i data-icon="Droplets"></i><select id="fluid">
-            <option value="eg50">50% ethylene glycol</option>
-            <option value="water">Water</option>
-            <option value="custom">Custom coolant</option>
-          </select></div>
-          <small id="reference"></small>
-          <div class="pair" id="fluid-data" hidden>
-            <div><label for="cp">Specific heat</label><div class="number"><input id="cp" type="number" step="any" min="0" inputmode="decimal" placeholder="Required"><span>kJ/kg·K</span></div></div>
-            <div><label for="rho">Density</label><div class="number"><input id="rho" type="number" step="any" min="0" inputmode="decimal" placeholder="Required"><span>kg/L</span></div></div>
-            <div><label for="minTemp">Minimum temp.</label><div class="number"><input id="minTemp" type="number" step="any" placeholder="Min"><span>°C</span></div></div>
-            <div><label for="maxTemp">Maximum temp.</label><div class="number"><input id="maxTemp" type="number" step="any" placeholder="Max"><span>°C</span></div></div>
-          </div>
-        </div>
-        <div class="field thermal-temps">
-          <div><label for="inlet">Coolant inlet</label><div class="number"><input type="number" step="any" id="inlet" aria-describedby="inlet-unit"><span id="inlet-unit">°C</span></div></div>
-          <div class="outlet"><span class="label">Outlet</span><strong id="outlet">—</strong></div>
-          <div class="outlet"><span class="label">Mean</span><strong id="mean">—</strong></div>
-        </div>
-        <div id="measures"></div>
-        <div id="calc-error" class="error" role="alert" hidden></div>
-        <details id="method">
-          <summary><i data-icon="BookOpen"></i>Calculation method<i data-icon="ChevronDown"></i></summary>
-          <div class="description"><strong>P = ρ × c<sub>p</sub> × Q × ΔT / 60</strong>
-            <p>For a single pass at steady flow, multiply density (kg/L), specific heat (kJ/kg·K), flow (L/min) and temperature rise (K). Divide by 60 to get heat delivered to the fluid in kW.</p>
-            <p id="properties"></p>
-            <p>For 50% ethylene glycol by volume, density and specific heat are interpolated separately at the average of inlet and outlet temperatures. The temperature-rise calculation solves for both the outlet and the fluid properties together.</p>
-            <p>Both port temperatures must lie within the property model. Check freezing, boiling, pressure, and the heater’s own operating limits separately. Custom properties are treated as constant over your stated range. Custom data use metric units. US flow uses US gallons.</p>
-            <p>Allow for system losses and confirm actual heater output at your inlet temperature, flow and voltage. This estimate excludes warm-up time and pressure drop.</p>
-            <a href="https://www.evptc.com/news/ptc-coolant-heater-power-calculation-load-flow-and-temperature-rise-464232.html" target="_blank" rel="noopener noreferrer">EVLINK sizing guide ↗</a> &nbsp;
-            <a href="https://pwai.co.th/wp-content/uploads/2019/04/DowthermSR-1-Tech-Data-Sheet.pdf#page=2" target="_blank" rel="noopener noreferrer">Dow fluid data ↗</a>
-          </div>
-        </details>
-      </section>
-      <div class="result">
-        <div class="technical" aria-hidden="true"></div>
-        <img class="heater" src="assets/heater.webp" alt="Illustrative EVLINK Q Series coolant heater">
-        <div class="result-copy">
-          <div class="result-label"><i data-icon="Zap"></i><span id="result-label">Required heating power</span></div>
-          <output aria-live="polite"><b id="result-value">—</b><span id="result-unit">kW</span></output>
-          <p id="model-caption"></p>
-          <button id="to-selector" class="btn primary ts-button">Find matching heaters<i data-icon="ArrowRight"></i></button>
-        </div>
-      </div>
-      <section class="panel graph">
-        <div class="row between"><h2><i data-icon="ChartSpline"></i><span id="chart-title">Power vs. flow rate</span></h2>
-          <button class="light" id="csv" aria-label="Download curve data as CSV"><i data-icon="Download"></i>CSV</button>
-        </div>
-        <div id="chart-key" class="row"></div>
-        <div id="plot" role="img"></div>
-      </section>
-    </div>
-    <div class="below"><i data-icon="Info"></i><span id="caution">Power refers to heat delivered to the coolant. Verify electrical input and operating limits with EVLINK.</span></div>
-  </section>
-  <section id="selector" class="page" hidden>
-    <div class="page-head">
-      <div><h1>Heater selector</h1><p>Check heat demand, DC voltage range and installation space before requesting a quote.</p></div>
-      <a class="btn" href="#calculator"><i data-icon="ArrowLeft"></i>Calculator</a>
-    </div>
-    <div class="split">
-      <section class="panel filters">
-        <h2><i data-icon="SlidersHorizontal"></i>Requirements</h2>
-        <div class="field"><label for="circuit">Coolant circuit</label><div class="select"><select id="circuit"><option value="single">Single circuit</option><option value="dual">Dual circuit · battery &amp; cabin</option></select></div></div>
-        <div id="dual-fields" hidden></div>
-        <div class="field" id="single-power">
-          <label for="target">Target heating power</label>
-          <div class="number"><input type="number" step="any" min="0" id="target" inputmode="decimal"><span>kW</span></div>
-          <div class="origin" id="origin"></div>
-        </div>
-        <div class="field">
-          <label for="voltage">Nominal DC voltage</label>
-          <div class="select"><select id="voltage"><option value="600">600 V DC</option><option value="800" selected>800 V DC</option><option value="400">400 V DC · custom</option><option value="other">Other voltage</option></select></div>
-          <div class="number" id="other-voltage" hidden><input type="number" aria-label="Custom voltage in V DC" id="custom-v" min="0" step="any"><span>V DC</span></div>
-        </div>
-        <div class="field">
-          <span class="label">Operating range <span class="optional">Optional · V DC</span></span>
-          <div class="pair"><div class="number"><input type="number" min="0" step="any" id="min-v" aria-label="Minimum DC voltage" placeholder="Minimum"><span>V</span></div><div class="number"><input type="number" min="0" step="any" id="max-v" aria-label="Maximum DC voltage" placeholder="Maximum"><span>V</span></div></div>
-          <small id="voltage-hint"></small>
-        </div>
-        <div class="field">
-          <label for="control">Control requirement</label>
-          <div class="select"><select id="control"><option value="any">Any control type</option><option value="can" selected>CAN</option><option value="thermostat">Thermostat protection · no CAN</option></select></div>
-        </div>
-        <div class="field">
-          <span class="label">Available space <span class="optional">Optional · mm</span></span>
-          <div class="lengths">
-            <input type="number" min="0" step="any" id="length" placeholder="Length" aria-label="Length in millimeters">
-            <input type="number" min="0" step="any" id="width" placeholder="Width" aria-label="Width in millimeters">
-            <input type="number" min="0" step="any" id="height" placeholder="Height" aria-label="Height in millimeters">
-          </div>
-        </div>
-        <p class="error" id="filter-error" role="alert" hidden></p>
-        <p class="muted filter-info">Ranges are for initial screening. Confirm the heater’s allowable inlet and outlet temperatures, power map, port layout and pressure drop.</p>
-      </section>
-      <div class="list-col">
-        <div class="row between heading-list"><h2 id="count" aria-live="polite"></h2>
-          <button id="to-rfq" class="btn primary">Build RFQ<i data-icon="ArrowRight"></i></button>
-        </div>
-        <div id="checks" aria-live="polite"></div>
-        <div id="matches"></div>
-        <div id="excluded"></div>
-        <p class="below" id="pick-help"></p>
-      </div>
-    </div>
-  </section>
-  <section id="rfq" class="page" hidden>
-    <div class="page-head">
-      <div><h1>RFQ builder</h1><p>Prepare a request for quotation to share with the EVLINK engineering team.</p></div>
-      <a class="btn" href="#selector"><i data-icon="ArrowLeft"></i>Heater selector</a>
-    </div>
-    <div class="rfq-grid">
-      <section class="panel rfq-fields">
-        <div class="row between"><h2><i data-icon="ClipboardList"></i>Project details</h2>
-          <button class="light" id="clear"><i data-icon="Trash2"></i>Clear details</button>
-        </div>
-        <div class="fields" id="project">
-          <div><label for="application">Application</label>
-            <div class="select"><select id="application"><option value="">Select application</option>
-            <option>Electric truck</option><option>Electric bus</option><option>Mining vehicle</option><option>Construction equipment</option><option>Passenger vehicle</option><option>Fuel cell vehicle</option><option>Energy storage</option><option>Other</option></select></div>
-          </div>
-          <div><label for="quantity">Quantity</label><div class="number"><input type="number" min="1" step="1" id="quantity" placeholder="e.g. 50" inputmode="numeric"><span>units</span></div></div>
-          <div class="wide"><label for="connector">Connector preference</label><input maxlength="100" id="connector" placeholder="Type or part number"></div>
-          <div class="wide"><label for="notes">Additional requirements</label><textarea rows="3" maxlength="900" id="notes" placeholder="Duty cycle, delivery date, drawings or special tests…"></textarea></div>
-          <div><label for="name">Contact name</label><input id="name" maxlength="90" autocomplete="name" placeholder="Full name"></div>
-          <div><label for="company">Company</label><input id="company" maxlength="110" autocomplete="organization" placeholder="Company name"></div>
-          <div class="wide"><label for="email">Work email</label><input type="email" id="email" maxlength="150" placeholder="name@company.com" autocomplete="email"></div>
-        </div>
-        <div class="below"><i data-icon="LockKeyhole"></i>Optional fields. Entries stay in this tab until you close or reload it.</div>
-      </section>
-      <section class="panel draft">
-        <div class="row between"><h2><i data-icon="FileText"></i>RFQ preview</h2><a class="light" href="#selector"><i data-icon="Pencil"></i>Edit selection</a></div>
-        <div id="rfq-preview"></div>
-        <label id="approval" hidden><input type="checkbox" id="confirm-spec"><span>I have checked the loads, voltage and circuit details for this project.</span></label>
-        <p class="error" role="alert" id="rfq-error" hidden></p>
-        <div class="actions">
-          <button class="btn primary" id="rfq-pdf"><i data-icon="Download"></i>Download PDF</button>
-          <button class="btn" id="copy"><i data-icon="Copy"></i>Copy message</button>
-        </div>
-        <p class="muted">Nothing is sent automatically. Paste the message or attach the PDF on the <a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">EVLINK inquiry form ↗</a>.</p>
-      </section>
-    </div>
-  </section>
-</main>
-<footer class="wrap"><span>© EVLINK Electronics Co., Ltd.</span><div class="row"><a href="https://www.evptc.com/faqs.html" target="_blank" rel="noopener noreferrer">FAQ</a><a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">Contact EVLINK <i data-icon="ArrowUpRight"></i></a></div></footer>
-<div id="toast" role="status"></div>
-<dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="actions"><button id="cancel" class="btn">Cancel</button><button id="confirm" class="btn primary">Confirm</button></div></dialog>
+  <p>Open an EVLINK engineering tool</p>
+  <ul>
+    <li><a href="./coolant-heater-calculator/">Coolant heater calculator</a></li>
+    <li><a href="./ptc-heater-selector/">PTC coolant heater selector</a></li>
+    <li><a href="./rfq-builder/">PTC heater RFQ builder</a></li>
+  </ul>
 </body>
 </html>

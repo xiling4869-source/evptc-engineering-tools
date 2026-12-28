@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PTC Heater RFQ Builder | Prepare a Quote Request | EVLINK</title>
+  <meta name="description" content="Turn your heater selection and coolant conditions into a request for quotation. Review the draft, copy the message or download a PDF to send to EVLINK.">
+  <link rel="canonical" href="https://xiling4869-source.github.io/evptc-engineering-tools/rfq-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EVLINK Engineering Tools">
+  <meta property="og:title" content="PTC Heater RFQ Builder | Prepare a Quote Request | EVLINK">
+  <meta property="og:description" content="Turn your heater selection and coolant conditions into a request for quotation. Review the draft, copy the message or download a PDF to send to EVLINK.">
+  <meta property="og:url" content="https://xiling4869-source.github.io/evptc-engineering-tools/rfq-builder/">
+  <meta property="og:image" content="https://xiling4869-source.github.io/evptc-engineering-tools/assets/heater.webp">
+  <meta property="og:image:alt" content="EVLINK Q Series high-voltage coolant heater">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://xiling4869-source.github.io/evptc-engineering-tools/rfq-builder/#app","name":"PTC heater RFQ builder","description":"Turn your heater selection and coolant conditions into a request for quotation. Review the draft, copy the message or download a PDF to send to EVLINK.","url":"https://xiling4869-source.github.io/evptc-engineering-tools/rfq-builder/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript and session storage for linked tools","publisher":{"@type":"Organization","name":"EVLINK Electronics Co., Ltd.","url":"https://www.evptc.com/"}}</script>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../assets/font/font.css">
+  <link rel="stylesheet" href="../src/style.css?v=3">
+  <link rel="stylesheet" href="../src/guides.css">
+  <script defer src="../src/icons.js"></script>
+  <script defer src="../src/thermal.js"></script>
+  <script defer src="../src/catalog.js"></script>
+  <script defer src="../src/report.js"></script>
+
+  <script defer src="../src/app.js?v=3"></script>
+</head>
+<body data-tool="rfq">
+<a class="skip-link" href="#main">Skip to tool</a>
+<header class="mast">
+  <div class="wrap mast-in">
+    <a href="../coolant-heater-calculator/" class="brand"><img src="../assets/logo.png" width="198" height="60" alt="EVLINK"><span>Engineering Tools</span></a>
+    <nav aria-label="Engineering tools">
+      <a href="../coolant-heater-calculator/" data-page="calculator"><i data-icon="Calculator"></i>Calculator</a>
+      <a href="../ptc-heater-selector/" data-page="selector"><i data-icon="Boxes"></i><span><span class="long">Heater </span>Selector</span></a>
+      <a href="../rfq-builder/" data-page="rfq" aria-current="page"><i data-icon="FileText"></i>RFQ Builder</a>
+    </nav>
+    <a class="company" href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">evptc.com <i data-icon="ArrowUpRight"></i></a>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="storage-error" id="session-warning" hidden role="alert"></p>
+  <noscript>Enable JavaScript to use the engineering tools.</noscript>
+  <section id="rfq" class="page">
+    <div class="page-head">
+      <div><h1>PTC heater RFQ builder</h1><p>Review your heater requirements and prepare a request for quotation to send to EVLINK.</p></div>
+      <a class="btn" href="../ptc-heater-selector/"><i data-icon="ArrowLeft"></i>Heater selector</a>
+    </div>
+    <div class="rfq-grid">
+      <section class="panel rfq-fields">
+        <div class="row between"><h2><i data-icon="ClipboardList"></i>Project details</h2>
+          <button class="light" id="clear"><i data-icon="Trash2"></i>Clear details</button>
+        </div>
+        <div class="fields" id="project">
+          <div><label for="application">Application</label>
+            <div class="select"><select id="application"><option value="">Select application</option>
+            <option>Electric truck</option><option>Electric bus</option><option>Mining vehicle</option><option>Construction equipment</option><option>Passenger vehicle</option><option>Fuel cell vehicle</option><option>Energy storage</option><option>Other</option></select></div>
+          </div>
+          <div><label for="quantity">Quantity</label><div class="number"><input type="number" min="1" step="1" id="quantity" placeholder="e.g. 50" inputmode="numeric"><span>units</span></div></div>
+          <div class="wide"><label for="connector">Connector preference</label><input maxlength="100" id="connector" placeholder="Type or part number"></div>
+          <div class="wide"><label for="notes">Additional requirements</label><textarea rows="3" maxlength="900" id="notes" placeholder="Duty cycle, delivery date, drawings or special tests…"></textarea></div>
+          <div><label for="name">Contact name</label><input id="name" maxlength="90" autocomplete="name" placeholder="Full name"></div>
+          <div><label for="company">Company</label><input id="company" maxlength="110" autocomplete="organization" placeholder="Company name"></div>
+          <div class="wide"><label for="email">Work email</label><input type="email" id="email" maxlength="150" placeholder="name@company.com" autocomplete="email"></div>
+        </div>
+        <div class="below"><i data-icon="LockKeyhole"></i>Optional fields. This tab keeps your draft across pages and reloads. Clear details to remove your entries.</div>
+      </section>
+      <section class="panel draft">
+        <div class="row between"><h2><i data-icon="FileText"></i>RFQ preview</h2><a class="light" href="../ptc-heater-selector/"><i data-icon="Pencil"></i>Edit selection</a></div>
+        <div id="rfq-preview"><p class="muted">Start in the <a href="../ptc-heater-selector/">heater selector</a> and choose Build RFQ to bring your requirements here.</p></div>
+        <label id="approval" hidden><input type="checkbox" id="confirm-spec" autocomplete="off"><span>I have checked the loads, voltage and circuit details for this project.</span></label>
+        <p class="error" role="alert" id="rfq-error" hidden></p>
+        <div class="actions">
+          <button class="btn primary" id="rfq-pdf" disabled><i data-icon="Download"></i>Download PDF</button>
+          <button class="btn" id="copy" disabled><i data-icon="Copy"></i>Copy message</button>
+        </div>
+        <p class="muted">Nothing is sent automatically. Paste the message or attach the PDF on the <a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">EVLINK inquiry form ↗</a>.</p>
+      </section>
+    </div>
+  </section>
+  <div class="tool-guide">
+  <section aria-labelledby="rfq-example">
+    <h2 id="rfq-example">Requesting two heaters for a bench test</h2>
+    <p>In the <a href="../ptc-heater-selector/">heater selector</a>, check your circuit, heat demand and voltage range. Choose <strong>Build RFQ</strong>. For this example, select <strong>Electric truck</strong> and enter <strong>2</strong> for quantity.</p>
+    <p>Use <strong>Additional requirements</strong> to tell the supplier what you need before the test.</p>
+    <blockquote>Please quote two units for bench testing. Include the installation drawing and mating connector part numbers. Can you provide a pressure drop curve for our coolant mixture at the stated inlet temperature?</blockquote>
+    <p>Check the preview against your test plan. Confirm the loads, voltage and circuit details before downloading the PDF or copying the message.</p>
+  </section>
+  <section aria-labelledby="rfq-questions">
+    <h2 id="rfq-questions">Quotation FAQ</h2>
+    <h3>Can I request a quote without choosing a series?</h3>
+    <p>Yes. Leave the series selection open and choose <strong>Build RFQ</strong> in the selector. EVLINK can review your requirements and suggest a configuration. Check the <a href="https://www.evptc.com/faqs.html" target="_blank" rel="noopener noreferrer">quotation checklist</a> for details to include.</p>
+    <h3>Why is the coolant operating point missing?</h3>
+    <p>Editing the single-circuit power target disconnects the calculation. To include flow and temperature details, check your inputs in the <a href="../coolant-heater-calculator/">calculator</a>, choose <strong>Find matching heaters</strong> and rebuild the RFQ.</p>
+    <h3>Does downloading the PDF send my request?</h3>
+    <p>No. Open the <a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">EVLINK inquiry form</a>, enter your email address and write a message. You can paste the copied request into the message field or attach your PDF before submitting.</p>
+  </section>
+</div>
+</main>
+<footer class="wrap"><span>© EVLINK Electronics Co., Ltd.</span><div class="row"><a href="https://www.evptc.com/" target="_blank" rel="noopener noreferrer">EVLINK website</a><a href="https://www.evptc.com/faqs.html" target="_blank" rel="noopener noreferrer">FAQ</a><a href="https://www.evptc.com/contactnow.html" target="_blank" rel="noopener noreferrer">Contact EVLINK <i data-icon="ArrowUpRight"></i></a></div></footer>
+<div id="toast" role="status"></div>
+<dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div class="actions"><button id="cancel" class="btn">Cancel</button><button id="confirm" class="btn primary">Confirm</button></div></dialog>
+</body>
+</html>
